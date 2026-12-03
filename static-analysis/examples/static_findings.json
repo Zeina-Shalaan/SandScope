@@ -1,0 +1,18 @@
+[
+  {
+    "id": "DEBUGGER_CHECK",
+    "source": "static",
+    "technique": "T1622",
+    "description": "The program contains functions that check whether a debugger is attached.",
+    "evidence": "capa rule: execute anti-debugging instructions || Found: isdebuggerpresent (import from api-ms-win-core-debug-l1-1-0.dll)",
+    "confidence": "medium"
+  },
+  {
+    "id": "HARDWARE_CHECK",
+    "source": "static",
+    "technique": "T1497.001",
+    "description": "The program can read CPU, RAM or disk size, which small sandboxes give away.",
+    "evidence": "Found: getdiskfreespaceexw (import from api-ms-win-core-file-l1-1-0.dll)",
+    "confidence": "low"
+  }
+]
