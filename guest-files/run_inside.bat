@@ -54,7 +54,7 @@ del /q "%OUT%\trace.pml" "%OUT%\trace.csv" "%OUT%\sysmon.xml" "%OUT%\events.json
 
 REM Clear old Sysmon events so sysmon.xml holds only this run.
 wevtutil cl Microsoft-Windows-Sysmon/Operational
-
+call C:\SandScope\tools\static-analysis\person3_static.bat "%SAMPLE%" "%OUT%"
 echo.
 echo Starting Procmon capture...
 start "" "%PROCMON%" /AcceptEula /Quiet /Minimized /BackingFile "%PML%"
