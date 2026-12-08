@@ -20,3 +20,11 @@ passwords.txt
 # Temporary files
 *.tmp
 *.log
+
+# Compiled programs and captures - never commit
+*.exe
+*.dll
+*.zip
+*.pml
+*.pcap
+pw.txt
