@@ -1,0 +1,26 @@
+[
+  {
+    "id": "VM_REGISTRY_CHECK",
+    "source": "static",
+    "technique": "T1497.001",
+    "description": "The program contains names of VM driver files.",
+    "evidence": "String: VBoxMouse.sys; String: vmmouse.sys",
+    "confidence": "medium"
+  },
+  {
+    "id": "LONG_SLEEP",
+    "source": "static",
+    "technique": "T1497.003",
+    "description": "The program reads a timer, which can detect skipped sleeps.",
+    "evidence": "Import: GetTickCount64 (KERNEL32.dll)",
+    "confidence": "low"
+  },
+  {
+    "id": "DEBUGGER_CHECK",
+    "source": "static",
+    "technique": "T1622",
+    "description": "The program imports a debugger check function.",
+    "evidence": "Import: IsDebuggerPresent (KERNEL32.dll)",
+    "confidence": "low"
+  }
+]

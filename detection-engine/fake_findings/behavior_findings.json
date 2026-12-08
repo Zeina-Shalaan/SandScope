@@ -1,0 +1,26 @@
+[
+  {
+    "id": "VM_REGISTRY_CHECK",
+    "source": "behavior",
+    "technique": "T1497.001",
+    "description": "The program accessed a VM driver file.",
+    "evidence": "CreateFile C:\\Windows\\System32\\drivers\\vmmouse.sys SUCCESS by sim2_vm_artifacts.exe",
+    "confidence": "medium"
+  },
+  {
+    "id": "VM_REGISTRY_CHECK",
+    "source": "behavior",
+    "technique": "T1497.001",
+    "description": "The program accessed a VM driver file.",
+    "evidence": "CreateFile C:\\Windows\\System32\\drivers\\vmmouse.sys SUCCESS by sim2_vm_artifacts.exe",
+    "confidence": "medium"
+  },
+  {
+    "id": "LONG_SLEEP",
+    "source": "behavior",
+    "technique": "T1497.003",
+    "description": "The program stayed alive 60 seconds with almost no activity.",
+    "evidence": "sim5_timing.exe alive 61 s, 2 events after the first 5 s",
+    "confidence": "low"
+  }
+]

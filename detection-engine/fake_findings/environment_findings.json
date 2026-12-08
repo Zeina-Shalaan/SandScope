@@ -1,0 +1,26 @@
+[
+  {
+    "id": "VM_REGISTRY_CHECK",
+    "source": "environment",
+    "technique": "T1497.001",
+    "description": "The VM exposes VMware driver files and registry keys.",
+    "evidence": "vmhgfs.sys, vmmouse.sys and the VMware Tools registry key exist.",
+    "confidence": "low"
+  },
+  {
+    "id": "VM_MAC_CHECK",
+    "source": "environment",
+    "technique": "T1497.001",
+    "description": "The VM network adapter has a VMware MAC prefix.",
+    "evidence": "Ethernet0 MAC address: 00-0C-29-5E-1D-DE.",
+    "confidence": "low"
+  },
+  {
+    "id": "HARDWARE_CHECK",
+    "source": "environment",
+    "technique": "T1497.001",
+    "description": "The VM has small hardware.",
+    "evidence": "2 logical CPU cores, 4.0 GB RAM and 59.35 GB disk capacity.",
+    "confidence": "low"
+  }
+]
