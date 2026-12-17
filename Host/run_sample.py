@@ -6,6 +6,8 @@ from pathlib import Path
 from getpass import getpass
 import hashlib
 import json
+import argparse
+import time
 
 # ==========================================
 # SandScope - Host Controller
@@ -48,7 +50,8 @@ if not VMX_VALUE:
 
 VMX = Path(VMX_VALUE)
 
-SNAPSHOT = "clean-baseline"
+# The docs call the snapshot "SandScope-complete-baseline"; set SANDSCOPE_SNAPSHOT if yours is named that.
+SNAPSHOT = os.environ.get("SANDSCOPE_SNAPSHOT", "clean-baseline")
 GUEST_USER = "analyst"
 
 GUEST_DIR = r"C:\SandScope"
@@ -56,6 +59,13 @@ GUEST_VALIDATION_RUNNER = r"C:\SandScope\run_validate.bat"
 
 GUEST_REPORT = r"C:\SandScope\baseline_validation.txt"
 GUEST_EXIT = r"C:\SandScope\baseline_validation.exit"
+
+GUEST_RUNNER = r"C:\SandScope\run_inside.bat"
+GUEST_JOB = r"C:\SandScope\job"
+GUEST_OUT = r"C:\SandScope\job\out"
+# Files run_inside.bat leaves in the guest output folder (Persons 2 and 3).
+OUTPUT_FILES = ["execution_metadata.txt", "static.json", "static_findings.json",
+                "trace.csv", "sysmon.xml"]
 
 PROJECT_DIR = Path(r"C:\SandScope-Host")
 SAMPLES_DIR = PROJECT_DIR / "approved_samples"
@@ -242,7 +252,109 @@ def run_guest_validation(password):
     return exit_code
 
 
+def wait_for_guest(password, seconds=300):
+    """After a restore + start, retry until Windows answers guest commands."""
+    deadline = time.time() + seconds
+    while True:
+        try:
+            verify_guest(password)
+            return
+        except Exception as error:
+            if time.time() > deadline:
+                raise RuntimeError(f"Guest did not become ready in {seconds} s: {error}")
+            time.sleep(10)
+
+
+def restore_clean():
+    """Power off (if running) and go back to the clean snapshot."""
+    try:
+        run_vmrun("stop", str(VMX), "hard", timeout=120)
+    except Exception:
+        pass  # already off
+    run_vmrun("revertToSnapshot", str(VMX), SNAPSHOT, timeout=300)
+
+
+def run_sample(password, out_dir, sample_path=None, guest_exe=None, no_custom_rules=False):
+    """
+    Run one file in the VM and bring its logs back to out_dir.
+    sample_path: an approved host file (copied in). guest_exe: a program already
+    inside the VM (e.g. C:\\Windows\\System32\\notepad.exe), nothing is copied.
+    The VM is always powered off and restored to the clean snapshot afterwards.
+    """
+    if not sample_path and not guest_exe:
+        raise RuntimeError("Give a sample file or a guest program path.")
+    if sample_path:
+        if not Path(sample_path).exists():  # allow a bare name from approved_samples
+            sample_path = SAMPLES_DIR / Path(sample_path).name
+        sample_path = verify_approved_sample(sample_path)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name in OUTPUT_FILES:  # an old file must never pass for this run's result
+        (out_dir / name).unlink(missing_ok=True)
+
+    print(f"Restoring snapshot {SNAPSHOT} and starting the VM...")
+    restore_clean()
+    try:
+        run_vmrun("start", str(VMX), "nogui", timeout=300)
+        wait_for_guest(password)
+
+        if run_guest_validation(password) == 1:
+            raise RuntimeError("Baseline validation FAILED, refusing to run the sample.")
+
+        if sample_path:
+            run_vmrun("createDirectoryInGuest", str(VMX), GUEST_JOB, guest=True,
+                      password=password, allow_guest_exit_codes=(255, -1))
+            guest_sample = GUEST_JOB + "\\" + sample_path.name
+            run_vmrun("copyFileFromHostToGuest", str(VMX), str(sample_path), guest_sample,
+                      guest=True, password=password)
+        else:
+            guest_sample = guest_exe
+
+        args = [r"C:\Windows\System32\cmd.exe", "/c", GUEST_RUNNER, guest_sample, GUEST_OUT]
+        if no_custom_rules:
+            args.append("--no-custom-rules")
+        print(f"Running {guest_sample} in the VM (up to about 2 minutes)...")
+        # Any exit code is accepted here: it is the sample's own exit code.
+        run_vmrun("runProgramInGuest", str(VMX), *args, guest=True, password=password,
+                  timeout=600, allow_guest_exit_codes=tuple(range(-1, 256)) + (259,))
+
+        for name in OUTPUT_FILES:
+            try:
+                run_vmrun("copyFileFromGuestToHost", str(VMX), GUEST_OUT + "\\" + name,
+                          str(out_dir / name), guest=True, password=password, timeout=300)
+            except Exception as error:
+                print(f"[WARN] {name} not copied back: {error}")
+    finally:
+        print("Powering off and restoring the clean snapshot...")
+        restore_clean()
+
+    print(f"[PASS] Logs saved to {out_dir}")
+    return out_dir
+
+
 def main():
+    parser = argparse.ArgumentParser(description="SandScope host controller")
+    parser.add_argument("sample", nargs="?", help="approved file in approved_samples (omit to only check the setup)")
+    parser.add_argument("--guest-exe", help="run a program that is already inside the VM instead")
+    parser.add_argument("--out", help="host folder for the logs (default: logs/<name>)")
+    parser.add_argument("--no-custom-rules", action="store_true", help="static analysis with community rules only")
+    args = parser.parse_args()
+
+    if args.sample or args.guest_exe:
+        try:
+            verify_host()
+            password = getpass(f"VM password for {GUEST_USER}: ")
+            name = Path(args.sample or args.guest_exe.replace("\\", "/")).stem
+            run_sample(password, args.out or LOGS_DIR / name, sample_path=args.sample,
+                       guest_exe=args.guest_exe, no_custom_rules=args.no_custom_rules)
+        except Exception as error:
+            print("\n[FAIL]", error)
+            sys.exit(1)
+        return
+    check_setup()
+
+
+def check_setup():
     print("=" * 55)
     print("SandScope - Host and Guest Baseline Verification")
     print("=" * 55)

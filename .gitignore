@@ -20,3 +20,15 @@ passwords.txt
 # Temporary files
 *.tmp
 *.log
+
+# Compiled programs and captures - never commit
+*.exe
+*.dll
+*.zip
+*.pml
+*.pcap
+pw.txt
+
+# Run logs and results stay out of git (team guide, Part 10)
+Host/logs/
+results/

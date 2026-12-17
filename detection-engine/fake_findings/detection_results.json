@@ -1,0 +1,74 @@
+[
+  {
+    "id": "VM_REGISTRY_CHECK",
+    "source": "static+behavior",
+    "sources": [
+      "static",
+      "behavior"
+    ],
+    "technique": "T1497.001",
+    "technique_name": "Virtualization/Sandbox Evasion: System Checks",
+    "description": "The program accessed a VM driver file.",
+    "evidence": "[static] String: VBoxMouse.sys; String: vmmouse.sys || [behavior] CreateFile C:\\Windows\\System32\\drivers\\vmmouse.sys SUCCESS by sim2_vm_artifacts.exe",
+    "evidence_items": [
+      {
+        "source": "static",
+        "evidence": "String: VBoxMouse.sys; String: vmmouse.sys"
+      },
+      {
+        "source": "behavior",
+        "evidence": "CreateFile C:\\Windows\\System32\\drivers\\vmmouse.sys SUCCESS by sim2_vm_artifacts.exe"
+      }
+    ],
+    "confidence": "high",
+    "notes": [
+      "Static and behavior analysis agree (raised to high).",
+      "Our VM could be recognized by this check (environment module shows it exposes this)."
+    ]
+  },
+  {
+    "id": "LONG_SLEEP",
+    "source": "static+behavior",
+    "sources": [
+      "static",
+      "behavior"
+    ],
+    "technique": "T1497.003",
+    "technique_name": "Virtualization/Sandbox Evasion: Time Based Checks",
+    "description": "The program stayed alive 60 seconds with almost no activity.",
+    "evidence": "[static] Import: GetTickCount64 (KERNEL32.dll) || [behavior] sim5_timing.exe alive 61 s, 2 events after the first 5 s",
+    "evidence_items": [
+      {
+        "source": "static",
+        "evidence": "Import: GetTickCount64 (KERNEL32.dll)"
+      },
+      {
+        "source": "behavior",
+        "evidence": "sim5_timing.exe alive 61 s, 2 events after the first 5 s"
+      }
+    ],
+    "confidence": "medium",
+    "notes": [
+      "Long quiet run confirmed by a GetTickCount64 import (raised to medium)."
+    ]
+  },
+  {
+    "id": "DEBUGGER_CHECK",
+    "source": "static",
+    "sources": [
+      "static"
+    ],
+    "technique": "T1622",
+    "technique_name": "Debugger Evasion",
+    "description": "The program imports a debugger check function.",
+    "evidence": "[static] Import: IsDebuggerPresent (KERNEL32.dll)",
+    "evidence_items": [
+      {
+        "source": "static",
+        "evidence": "Import: IsDebuggerPresent (KERNEL32.dll)"
+      }
+    ],
+    "confidence": "low",
+    "notes": []
+  }
+]

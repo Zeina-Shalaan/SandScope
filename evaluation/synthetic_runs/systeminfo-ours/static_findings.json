@@ -1,0 +1,10 @@
+[
+  {
+    "id": "HARDWARE_CHECK",
+    "source": "static",
+    "technique": "T1497.001",
+    "description": "The program can read CPU, RAM or disk size.",
+    "evidence": "Found: globalmemorystatusex + capa rule: get memory capacity",
+    "confidence": "medium"
+  }
+]

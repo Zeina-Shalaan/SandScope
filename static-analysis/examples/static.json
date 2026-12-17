@@ -1,0 +1,217 @@
+{
+  "file": {
+    "name": "notepad.exe",
+    "size_bytes": 360448,
+    "sha256": "2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f",
+    "md5": "ffc9cb93f506ef7748c5c412768add3c",
+    "compile_time_utc": "2018-09-16T05:58:28+00:00",
+    "compile_timestamp_raw": 1537077508,
+    "number_of_sections": 8,
+    "machine": "0x8664"
+  },
+  "imports_total": 335,
+  "flagged_imports": [
+    {
+      "function": "getdiskfreespaceexw",
+      "dll": "api-ms-win-core-file-l1-1-0.dll"
+    },
+    {
+      "function": "isdebuggerpresent",
+      "dll": "api-ms-win-core-debug-l1-1-0.dll"
+    }
+  ],
+  "interesting_strings": [
+    "shaddtorecentdocs"
+  ],
+  "yara": {
+    "custom_rules_on": false,
+    "matches": [],
+    "notes": []
+  },
+  "capa": {
+    "rules_matched": 36,
+    "matches": [
+      {
+        "rule": "create or open mutex on Windows",
+        "namespace": "host-interaction/mutex",
+        "indicator": null
+      },
+      {
+        "rule": "link function at runtime on Windows",
+        "namespace": "linking/runtime-linking",
+        "indicator": null
+      },
+      {
+        "rule": "create or open file",
+        "namespace": "",
+        "indicator": null
+      },
+      {
+        "rule": "create process on Windows",
+        "namespace": "host-interaction/process/create",
+        "indicator": null
+      },
+      {
+        "rule": "delay execution",
+        "namespace": "",
+        "indicator": null
+      },
+      {
+        "rule": "hide graphical window",
+        "namespace": "host-interaction/gui/window/hide",
+        "indicator": null
+      },
+      {
+        "rule": "get file attributes",
+        "namespace": "host-interaction/file-system/meta",
+        "indicator": null
+      },
+      {
+        "rule": "create or open registry key",
+        "namespace": "",
+        "indicator": null
+      },
+      {
+        "rule": "encode data using XOR",
+        "namespace": "data-manipulation/encoding/xor",
+        "indicator": null
+      },
+      {
+        "rule": "PEB access",
+        "namespace": "",
+        "indicator": null
+      },
+      {
+        "rule": "get process heap flags",
+        "namespace": "host-interaction/process",
+        "indicator": null
+      },
+      {
+        "rule": "contain loop",
+        "namespace": "",
+        "indicator": null
+      },
+      {
+        "rule": "parse PE header",
+        "namespace": "load-code/pe",
+        "indicator": null
+      },
+      {
+        "rule": "print debug messages",
+        "namespace": "host-interaction/log/debug/write-event",
+        "indicator": null
+      },
+      {
+        "rule": "check if file exists",
+        "namespace": "host-interaction/file-system/exists",
+        "indicator": null
+      },
+      {
+        "rule": "set registry value",
+        "namespace": "host-interaction/registry/create",
+        "indicator": null
+      },
+      {
+        "rule": "query or enumerate registry value",
+        "namespace": "host-interaction/registry",
+        "indicator": null
+      },
+      {
+        "rule": "read file on Windows",
+        "namespace": "host-interaction/file-system/read",
+        "indicator": null
+      },
+      {
+        "rule": "get keyboard layout",
+        "namespace": "host-interaction/hardware/keyboard",
+        "indicator": null
+      },
+      {
+        "rule": "open clipboard",
+        "namespace": "host-interaction/clipboard",
+        "indicator": null
+      },
+      {
+        "rule": "accept command line arguments",
+        "namespace": "host-interaction/cli",
+        "indicator": null
+      },
+      {
+        "rule": "get geographical location",
+        "namespace": "collection",
+        "indicator": null
+      },
+      {
+        "rule": "identify system language via API",
+        "namespace": "targeting/language",
+        "indicator": null
+      },
+      {
+        "rule": "write file on Windows",
+        "namespace": "host-interaction/file-system/write",
+        "indicator": null
+      },
+      {
+        "rule": "get graphical window text",
+        "namespace": "host-interaction/gui/window/get-text",
+        "indicator": null
+      },
+      {
+        "rule": "clear file content",
+        "namespace": "host-interaction/file-system/write",
+        "indicator": null
+      },
+      {
+        "rule": "delete file",
+        "namespace": "host-interaction/file-system/delete",
+        "indicator": null
+      },
+      {
+        "rule": "execute anti-debugging instructions",
+        "namespace": "anti-analysis/anti-debugging/debugger-detection",
+        "indicator": "DEBUGGER_CHECK"
+      },
+      {
+        "rule": "get common file path",
+        "namespace": "host-interaction/file-system",
+        "indicator": null
+      },
+      {
+        "rule": "get disk size",
+        "namespace": "host-interaction/hardware/storage",
+        "indicator": null
+      },
+      {
+        "rule": "create directory",
+        "namespace": "host-interaction/file-system/create",
+        "indicator": null
+      },
+      {
+        "rule": "delete registry key",
+        "namespace": "host-interaction/registry/delete",
+        "indicator": null
+      },
+      {
+        "rule": "set current directory",
+        "namespace": "host-interaction/file-system",
+        "indicator": null
+      },
+      {
+        "rule": "enumerate PE sections",
+        "namespace": "load-code/pe",
+        "indicator": null
+      },
+      {
+        "rule": "extract resource via kernel32 functions",
+        "namespace": "executable/resource",
+        "indicator": null
+      },
+      {
+        "rule": "reference analysis tools strings",
+        "namespace": "anti-analysis",
+        "indicator": null
+      }
+    ],
+    "notes": []
+  }
+}

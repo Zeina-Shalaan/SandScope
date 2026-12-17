@@ -6,6 +6,7 @@ REM SandScope controlled execution runner
 REM Arguments:
 REM   %1 = approved simulator executable
 REM   %2 = output directory
+REM   %3 = optional: --no-custom-rules (community YARA rules only, for Person 5's comparison)
 
 if "%~1"=="" (
     echo ERROR: No simulator path provided.
@@ -19,6 +20,10 @@ if "%~2"=="" (
 
 set "SAMPLE=%~1"
 set "OUT=%~2"
+set "STATIC_FLAG=%~3"
+REM The plan says wait at least 120 s per sample (simulator 5 sleeps 60 s).
+set "RUN_SECONDS=120"
+for %%I in ("%SAMPLE%") do set "SAMPLE_DIR=%%~dpI"
 
 if not exist "%SAMPLE%" (
     echo ERROR: Simulator does not exist.
@@ -54,7 +59,7 @@ del /q "%OUT%\trace.pml" "%OUT%\trace.csv" "%OUT%\sysmon.xml" "%OUT%\events.json
 
 REM Clear old Sysmon events so sysmon.xml holds only this run.
 wevtutil cl Microsoft-Windows-Sysmon/Operational
-
+call C:\SandScope\tools\static-analysis\person3_static.bat "%SAMPLE%" "%OUT%" %STATIC_FLAG%
 echo.
 echo Starting Procmon capture...
 start "" "%PROCMON%" /AcceptEula /Quiet /Minimized /BackingFile "%PML%"
@@ -63,8 +68,11 @@ REM Wait until Procmon is actually capturing, so the sample's first events are n
 
 echo.
 echo Starting approved simulator...
-start /wait "" "%SAMPLE%"
+REM Programs like Notepad never exit on their own, so wait at most RUN_SECONDS, then end the
+REM sample and its children. (start /wait would hang forever; "timeout" fails under vmrun.)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$p = Start-Process -FilePath '%SAMPLE%' -WorkingDirectory '%SAMPLE_DIR%' -PassThru; if (-not $p.WaitForExit(%RUN_SECONDS% * 1000)) { taskkill /PID $p.Id /T /F | Out-Null; Write-Output 'Sample still running after %RUN_SECONDS% s: stopped.'; exit 259 }; exit $p.ExitCode"
 set "EXIT_CODE=%ERRORLEVEL%"
+if "%EXIT_CODE%"=="259" echo Sample was still running after %RUN_SECONDS% s and was stopped. >> "%LOG%"
 
 echo.
 echo Stopping Procmon and converting the trace to CSV...

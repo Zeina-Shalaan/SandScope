@@ -1,0 +1,52 @@
+{
+  "sample": {
+    "name": "sim2_vm_artifacts.exe",
+    "sha256": "",
+    "md5": "",
+    "size_bytes": null
+  },
+  "rules_mode": "ours",
+  "generated_utc": "2026-12-17 11:45 UTC",
+  "score": 25,
+  "label": "Low",
+  "indicators": [
+    {
+      "id": "VM_REGISTRY_CHECK",
+      "description": "The program looked for VM files or registry keys.",
+      "evidence_items": [
+        {
+          "source": "static",
+          "evidence": "String: VBoxMouse.sys; String: vmmouse.sys; YARA custom: SandScope_VM_Driver_Files"
+        },
+        {
+          "source": "behavior",
+          "evidence": "10:02:11.120000 CreateFile C:\\Windows\\System32\\drivers\\vmmouse.sys by sim2_vm_artifacts.exe (PID 4120) (SUCCESS) [+5 more matching events]"
+        }
+      ],
+      "technique": "T1497.001",
+      "technique_name": "Virtualization/Sandbox Evasion: System Checks",
+      "confidence": "high",
+      "points": 25.0,
+      "why": "The program looked for files, drivers or registry keys that only exist inside a virtual machine. Malware does this to find out whether it is being analysed. High confidence: static and behavior analysis agree, or our VM really exposes what it checks. It counts at full weight.",
+      "notes": [
+        "Static and behavior analysis agree (raised to high).",
+        "Our VM could be recognized by this check (environment module shows it exposes this)."
+      ]
+    }
+  ],
+  "weights": {
+    "VM_REGISTRY_CHECK": 25,
+    "LONG_SLEEP": 20,
+    "VM_MAC_CHECK": 15,
+    "DEBUGGER_CHECK": 15,
+    "USER_ACTIVITY_CHECK": 15,
+    "HARDWARE_CHECK": 10
+  },
+  "factors": {
+    "low": 0.0,
+    "medium": 0.75,
+    "high": 1.0
+  },
+  "problems": [],
+  "disclaimer": "These are indicators of possible evasion, not proof. A quiet program may be harmless."
+}

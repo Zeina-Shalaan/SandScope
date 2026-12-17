@@ -1,0 +1,473 @@
+{
+  "existing": {
+    "cases": [
+      {
+        "id": "sim1",
+        "kind": "simulator",
+        "file": "sim1_hardware.exe",
+        "status": "not run"
+      },
+      {
+        "id": "sim2",
+        "kind": "simulator",
+        "file": "sim2_vm_artifacts.exe",
+        "status": "run",
+        "score": 25,
+        "label": "Low",
+        "expected": [
+          "VM_REGISTRY_CHECK"
+        ],
+        "detected": [
+          "VM_REGISTRY_CHECK"
+        ],
+        "hit": [
+          "VM_REGISTRY_CHECK"
+        ],
+        "missed": [],
+        "extra": [],
+        "low_hints": []
+      },
+      {
+        "id": "sim3",
+        "kind": "simulator",
+        "file": "sim3_mac_address.exe",
+        "status": "not run"
+      },
+      {
+        "id": "sim4",
+        "kind": "simulator",
+        "file": "sim4_debugger.exe",
+        "status": "not run"
+      },
+      {
+        "id": "sim5",
+        "kind": "simulator",
+        "file": "sim5_timing.exe",
+        "status": "not run"
+      },
+      {
+        "id": "sim6",
+        "kind": "simulator",
+        "file": "sim6_user_activity.exe",
+        "status": "not run"
+      },
+      {
+        "id": "pafish",
+        "kind": "third_party",
+        "file": "pafish64.exe",
+        "status": "not run"
+      },
+      {
+        "id": "al-khaser",
+        "kind": "third_party",
+        "file": "al-khaser_x64.exe",
+        "status": "not run"
+      },
+      {
+        "id": "notepad",
+        "kind": "harmless",
+        "file": "notepad.exe",
+        "status": "not run"
+      },
+      {
+        "id": "calc",
+        "kind": "harmless",
+        "file": "calc.exe",
+        "status": "not run"
+      },
+      {
+        "id": "mspaint",
+        "kind": "harmless",
+        "file": "mspaint.exe",
+        "status": "not run"
+      },
+      {
+        "id": "wordpad",
+        "kind": "harmless",
+        "file": "write.exe",
+        "status": "not run"
+      },
+      {
+        "id": "charmap",
+        "kind": "harmless",
+        "file": "charmap.exe",
+        "status": "not run"
+      },
+      {
+        "id": "whoami",
+        "kind": "harmless",
+        "file": "whoami.exe",
+        "status": "not run"
+      },
+      {
+        "id": "hostname",
+        "kind": "harmless",
+        "file": "hostname.exe",
+        "status": "not run"
+      },
+      {
+        "id": "tasklist",
+        "kind": "harmless",
+        "file": "tasklist.exe",
+        "status": "not run"
+      },
+      {
+        "id": "ipconfig",
+        "kind": "harmless",
+        "file": "ipconfig.exe",
+        "status": "not run"
+      },
+      {
+        "id": "systeminfo",
+        "kind": "harmless",
+        "file": "systeminfo.exe",
+        "status": "not run"
+      },
+      {
+        "id": "7zip",
+        "kind": "harmless",
+        "file": "7zFM.exe",
+        "status": "not run"
+      },
+      {
+        "id": "sumatrapdf",
+        "kind": "harmless",
+        "file": "SumatraPDF.exe",
+        "status": "not run"
+      }
+    ],
+    "per_technique": {
+      "VM_REGISTRY_CHECK": {
+        "performed_by": [
+          "sim2"
+        ],
+        "detected_in": [
+          "sim2"
+        ],
+        "rate": 1.0
+      },
+      "LONG_SLEEP": {
+        "performed_by": [],
+        "detected_in": [],
+        "rate": null
+      },
+      "VM_MAC_CHECK": {
+        "performed_by": [],
+        "detected_in": [],
+        "rate": null
+      },
+      "DEBUGGER_CHECK": {
+        "performed_by": [],
+        "detected_in": [],
+        "rate": null
+      },
+      "USER_ACTIVITY_CHECK": {
+        "performed_by": [],
+        "detected_in": [],
+        "rate": null
+      },
+      "HARDWARE_CHECK": {
+        "performed_by": [],
+        "detected_in": [],
+        "rate": null
+      }
+    },
+    "overall_detection_rate": 1.0,
+    "techniques_performed": 1,
+    "techniques_detected": 1,
+    "missed": [],
+    "harmless_run": 0,
+    "false_positives": [],
+    "not_run": [
+      "sim1",
+      "sim3",
+      "sim4",
+      "sim5",
+      "sim6",
+      "pafish",
+      "al-khaser",
+      "notepad",
+      "calc",
+      "mspaint",
+      "wordpad",
+      "charmap",
+      "whoami",
+      "hostname",
+      "tasklist",
+      "ipconfig",
+      "systeminfo",
+      "7zip",
+      "sumatrapdf"
+    ]
+  },
+  "ours": {
+    "cases": [
+      {
+        "id": "sim1",
+        "kind": "simulator",
+        "file": "sim1_hardware.exe",
+        "status": "not run"
+      },
+      {
+        "id": "sim2",
+        "kind": "simulator",
+        "file": "sim2_vm_artifacts.exe",
+        "status": "run",
+        "score": 25,
+        "label": "Low",
+        "expected": [
+          "VM_REGISTRY_CHECK"
+        ],
+        "detected": [
+          "VM_REGISTRY_CHECK"
+        ],
+        "hit": [
+          "VM_REGISTRY_CHECK"
+        ],
+        "missed": [],
+        "extra": [],
+        "low_hints": []
+      },
+      {
+        "id": "sim3",
+        "kind": "simulator",
+        "file": "sim3_mac_address.exe",
+        "status": "not run"
+      },
+      {
+        "id": "sim4",
+        "kind": "simulator",
+        "file": "sim4_debugger.exe",
+        "status": "run",
+        "score": 0,
+        "label": "Low",
+        "expected": [
+          "DEBUGGER_CHECK"
+        ],
+        "detected": [],
+        "hit": [],
+        "missed": [
+          "DEBUGGER_CHECK"
+        ],
+        "extra": [],
+        "low_hints": [
+          "DEBUGGER_CHECK"
+        ]
+      },
+      {
+        "id": "sim5",
+        "kind": "simulator",
+        "file": "sim5_timing.exe",
+        "status": "run",
+        "score": 15,
+        "label": "Low",
+        "expected": [
+          "LONG_SLEEP"
+        ],
+        "detected": [
+          "LONG_SLEEP"
+        ],
+        "hit": [
+          "LONG_SLEEP"
+        ],
+        "missed": [],
+        "extra": [],
+        "low_hints": []
+      },
+      {
+        "id": "sim6",
+        "kind": "simulator",
+        "file": "sim6_user_activity.exe",
+        "status": "not run"
+      },
+      {
+        "id": "pafish",
+        "kind": "third_party",
+        "file": "pafish64.exe",
+        "status": "not run"
+      },
+      {
+        "id": "al-khaser",
+        "kind": "third_party",
+        "file": "al-khaser_x64.exe",
+        "status": "not run"
+      },
+      {
+        "id": "notepad",
+        "kind": "harmless",
+        "file": "notepad.exe",
+        "status": "run",
+        "score": 0,
+        "label": "Low",
+        "expected": [],
+        "detected": [],
+        "hit": [],
+        "missed": [],
+        "extra": [],
+        "low_hints": [
+          "DEBUGGER_CHECK",
+          "USER_ACTIVITY_CHECK"
+        ],
+        "false_positive": false,
+        "fp_ids": []
+      },
+      {
+        "id": "calc",
+        "kind": "harmless",
+        "file": "calc.exe",
+        "status": "not run"
+      },
+      {
+        "id": "mspaint",
+        "kind": "harmless",
+        "file": "mspaint.exe",
+        "status": "not run"
+      },
+      {
+        "id": "wordpad",
+        "kind": "harmless",
+        "file": "write.exe",
+        "status": "not run"
+      },
+      {
+        "id": "charmap",
+        "kind": "harmless",
+        "file": "charmap.exe",
+        "status": "not run"
+      },
+      {
+        "id": "whoami",
+        "kind": "harmless",
+        "file": "whoami.exe",
+        "status": "not run"
+      },
+      {
+        "id": "hostname",
+        "kind": "harmless",
+        "file": "hostname.exe",
+        "status": "not run"
+      },
+      {
+        "id": "tasklist",
+        "kind": "harmless",
+        "file": "tasklist.exe",
+        "status": "not run"
+      },
+      {
+        "id": "ipconfig",
+        "kind": "harmless",
+        "file": "ipconfig.exe",
+        "status": "not run"
+      },
+      {
+        "id": "systeminfo",
+        "kind": "harmless",
+        "file": "systeminfo.exe",
+        "status": "run",
+        "score": 10,
+        "label": "Low",
+        "expected": [],
+        "detected": [
+          "HARDWARE_CHECK"
+        ],
+        "hit": [],
+        "missed": [],
+        "extra": [
+          "HARDWARE_CHECK"
+        ],
+        "low_hints": [],
+        "false_positive": true,
+        "fp_ids": [
+          "HARDWARE_CHECK"
+        ]
+      },
+      {
+        "id": "7zip",
+        "kind": "harmless",
+        "file": "7zFM.exe",
+        "status": "not run"
+      },
+      {
+        "id": "sumatrapdf",
+        "kind": "harmless",
+        "file": "SumatraPDF.exe",
+        "status": "not run"
+      }
+    ],
+    "per_technique": {
+      "VM_REGISTRY_CHECK": {
+        "performed_by": [
+          "sim2"
+        ],
+        "detected_in": [
+          "sim2"
+        ],
+        "rate": 1.0
+      },
+      "LONG_SLEEP": {
+        "performed_by": [
+          "sim5"
+        ],
+        "detected_in": [
+          "sim5"
+        ],
+        "rate": 1.0
+      },
+      "VM_MAC_CHECK": {
+        "performed_by": [],
+        "detected_in": [],
+        "rate": null
+      },
+      "DEBUGGER_CHECK": {
+        "performed_by": [
+          "sim4"
+        ],
+        "detected_in": [],
+        "rate": 0.0
+      },
+      "USER_ACTIVITY_CHECK": {
+        "performed_by": [],
+        "detected_in": [],
+        "rate": null
+      },
+      "HARDWARE_CHECK": {
+        "performed_by": [],
+        "detected_in": [],
+        "rate": null
+      }
+    },
+    "overall_detection_rate": 0.67,
+    "techniques_performed": 3,
+    "techniques_detected": 2,
+    "missed": [
+      "sim4: DEBUGGER_CHECK"
+    ],
+    "harmless_run": 2,
+    "false_positives": [
+      {
+        "id": "systeminfo",
+        "score": 10,
+        "ids": [
+          "HARDWARE_CHECK"
+        ]
+      }
+    ],
+    "not_run": [
+      "sim1",
+      "sim3",
+      "sim6",
+      "pafish",
+      "al-khaser",
+      "calc",
+      "mspaint",
+      "wordpad",
+      "charmap",
+      "whoami",
+      "hostname",
+      "tasklist",
+      "ipconfig",
+      "7zip",
+      "sumatrapdf"
+    ]
+  }
+}

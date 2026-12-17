@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SandScope report: {{ r.sample.name }}</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 2rem auto; max-width: 1100px; color: #1f2328; line-height: 1.45; }
+  h1 { margin-bottom: .2rem; }
+  .muted { color: #59636e; }
+  .score { display: inline-block; padding: .6rem 1rem; border-radius: 8px; font-size: 1.6rem; font-weight: 600; margin: 1rem 0; }
+  .Low { background: #dafbe1; color: #116329; } .Medium { background: #fff8c5; color: #7d4e00; } .High { background: #ffebe9; color: #a40e26; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0 1.5rem; }
+  th, td { border: 1px solid #d1d9e0; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; }
+  code { font-family: Consolas, monospace; font-size: .85rem; word-break: break-all; }
+  .note { border-left: 4px solid #59636e; padding: .5rem 1rem; background: #f6f8fa; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>SandScope analysis report</h1>
+<p class="muted">Generated {{ r.generated_utc }}{% if r.rules_mode %} · YARA rules: {{ r.rules_mode }}{% endif %}</p>
+
+<h2>File</h2>
+<table>
+  <tr><th>Name</th><td>{{ r.sample.name }}</td></tr>
+  <tr><th>SHA-256</th><td><code>{{ r.sample.sha256 or "not available" }}</code></td></tr>
+  <tr><th>MD5</th><td><code>{{ r.sample.md5 or "not available" }}</code></td></tr>
+  {% if r.sample.size_bytes %}<tr><th>Size</th><td>{{ r.sample.size_bytes }} bytes</td></tr>{% endif %}
+</table>
+
+<h2>Risk score</h2>
+<div class="score {{ r.label }}">{{ r.score }} / 100 · {{ r.label }}</div>
+<p class="muted">Low 0 to 30, Medium 31 to 60, High 61 to 100. Each indicator adds its weight × a confidence factor
+(low {{ r.factors.low }}, medium {{ r.factors.medium }}, high {{ r.factors.high }}); the total is capped at 100.</p>
+
+<h2>Indicators ({{ r.indicators | length }})</h2>
+{% if r.indicators %}
+<table>
+  <tr><th>Indicator</th><th>Description</th><th>Evidence</th><th>ATT&amp;CK</th><th>Confidence</th><th>Points</th></tr>
+  {% for i in r.indicators %}
+  <tr>
+    <td><strong>{{ i.id }}</strong></td>
+    <td>{{ i.description }}</td>
+    <td>{% for e in i.evidence_items %}<div><em>{{ e.source }}:</em> <code>{{ e.evidence }}</code></div>{% endfor %}</td>
+    <td>{{ i.technique }}<br><span class="muted">{{ i.technique_name }}</span></td>
+    <td>{{ i.confidence }}</td>
+    <td>{{ i.points }}</td>
+  </tr>
+  <tr>
+    <td colspan="6"><strong>Why was this flagged?</strong> {{ i.why }}
+      {% for n in i.notes %}<br><span class="muted">Engine note: {{ n }}</span>{% endfor %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No indicators were found for this program.</p>
+{% endif %}
+
+<h2>Weights used</h2>
+<table>
+  <tr><th>Indicator</th><th>Weight</th></tr>
+  {% for id, w in r.weights.items() %}<tr><td>{{ id }}</td><td>{{ w }}</td></tr>{% endfor %}
+</table>
+
+<p class="note">{{ r.disclaimer }}</p>
+</body>
+</html>

@@ -1,4 +1,8 @@
 # SandScope
+
+**Run the whole pipeline:** see `evaluation/README.md` (`python evaluation\analyze.py <sample>`).
+What was missing and what the team still has to do: `MISSING_AND_ADDED.md`.
+
 # SandScope — Infrastructure & Environment
 
 ## Person 1: Infrastructure and Environment Preparation

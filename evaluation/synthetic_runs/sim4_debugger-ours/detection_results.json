@@ -1,0 +1,21 @@
+[
+  {
+    "id": "DEBUGGER_CHECK",
+    "source": "static",
+    "sources": [
+      "static"
+    ],
+    "technique": "T1622",
+    "technique_name": "Debugger Evasion",
+    "description": "The program imports a debugger check function.",
+    "evidence": "[static] Found: isdebuggerpresent (import from KERNEL32.dll)",
+    "evidence_items": [
+      {
+        "source": "static",
+        "evidence": "Found: isdebuggerpresent (import from KERNEL32.dll)"
+      }
+    ],
+    "confidence": "low",
+    "notes": []
+  }
+]
