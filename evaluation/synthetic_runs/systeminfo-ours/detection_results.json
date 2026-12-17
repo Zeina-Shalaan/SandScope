@@ -1,0 +1,23 @@
+[
+  {
+    "id": "HARDWARE_CHECK",
+    "source": "static",
+    "sources": [
+      "static"
+    ],
+    "technique": "T1497.001",
+    "technique_name": "Virtualization/Sandbox Evasion: System Checks",
+    "description": "The program can read CPU, RAM or disk size.",
+    "evidence": "[static] Found: globalmemorystatusex + capa rule: get memory capacity",
+    "evidence_items": [
+      {
+        "source": "static",
+        "evidence": "Found: globalmemorystatusex + capa rule: get memory capacity"
+      }
+    ],
+    "confidence": "high",
+    "notes": [
+      "Our VM could be recognized by this check (environment module shows it exposes this). Raised to high."
+    ]
+  }
+]

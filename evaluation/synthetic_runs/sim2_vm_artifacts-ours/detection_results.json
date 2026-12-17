@@ -1,0 +1,29 @@
+[
+  {
+    "id": "VM_REGISTRY_CHECK",
+    "source": "static+behavior",
+    "sources": [
+      "static",
+      "behavior"
+    ],
+    "technique": "T1497.001",
+    "technique_name": "Virtualization/Sandbox Evasion: System Checks",
+    "description": "The program looked for VM files or registry keys.",
+    "evidence": "[static] String: VBoxMouse.sys; String: vmmouse.sys; YARA custom: SandScope_VM_Driver_Files || [behavior] 10:02:11.120000 CreateFile C:\\Windows\\System32\\drivers\\vmmouse.sys by sim2_vm_artifacts.exe (PID 4120) (SUCCESS) [+5 more matching events]",
+    "evidence_items": [
+      {
+        "source": "static",
+        "evidence": "String: VBoxMouse.sys; String: vmmouse.sys; YARA custom: SandScope_VM_Driver_Files"
+      },
+      {
+        "source": "behavior",
+        "evidence": "10:02:11.120000 CreateFile C:\\Windows\\System32\\drivers\\vmmouse.sys by sim2_vm_artifacts.exe (PID 4120) (SUCCESS) [+5 more matching events]"
+      }
+    ],
+    "confidence": "high",
+    "notes": [
+      "Static and behavior analysis agree (raised to high).",
+      "Our VM could be recognized by this check (environment module shows it exposes this)."
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "sample": {
+    "name": "sim4_debugger.exe",
+    "sha256": "",
+    "md5": "",
+    "size_bytes": null
+  },
+  "rules_mode": "ours",
+  "generated_utc": "2026-12-17 11:45 UTC",
+  "score": 0,
+  "label": "Low",
+  "indicators": [
+    {
+      "id": "DEBUGGER_CHECK",
+      "description": "The program imports a debugger check function.",
+      "evidence_items": [
+        {
+          "source": "static",
+          "evidence": "Found: isdebuggerpresent (import from KERNEL32.dll)"
+        }
+      ],
+      "technique": "T1622",
+      "technique_name": "Debugger Evasion",
+      "confidence": "low",
+      "points": 0.0,
+      "why": "The program checks whether a debugger is attached, so it can behave differently while someone is watching it. Low confidence: one weak signal. Listed for completeness, it adds 0 points.",
+      "notes": []
+    }
+  ],
+  "weights": {
+    "VM_REGISTRY_CHECK": 25,
+    "LONG_SLEEP": 20,
+    "VM_MAC_CHECK": 15,
+    "DEBUGGER_CHECK": 15,
+    "USER_ACTIVITY_CHECK": 15,
+    "HARDWARE_CHECK": 10
+  },
+  "factors": {
+    "low": 0.0,
+    "medium": 0.75,
+    "high": 1.0
+  },
+  "problems": [],
+  "disclaimer": "These are indicators of possible evasion, not proof. A quiet program may be harmless."
+}

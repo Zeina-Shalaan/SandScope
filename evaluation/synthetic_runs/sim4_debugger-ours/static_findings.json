@@ -1,0 +1,10 @@
+[
+  {
+    "id": "DEBUGGER_CHECK",
+    "source": "static",
+    "technique": "T1622",
+    "description": "The program imports a debugger check function.",
+    "evidence": "Found: isdebuggerpresent (import from KERNEL32.dll)",
+    "confidence": "low"
+  }
+]

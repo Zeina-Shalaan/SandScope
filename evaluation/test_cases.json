@@ -1,0 +1,295 @@
+{
+  "_about": "Answer key (Person 5). 'expected' = indicator IDs the program should trigger with medium or high confidence. Harmless programs expect nothing and should score 0. Programs with guest_path already exist inside the VM and run with analyze.py --guest-exe; the others go in Host/approved_samples.",
+  "cases": [
+    {
+      "id": "sim1",
+      "kind": "simulator",
+      "file": "sim1_hardware.exe",
+      "expected": [
+        "HARDWARE_CHECK"
+      ],
+      "expected_result_in_vm": "SANDBOX_SUSPECTED",
+      "notes": "Static: imports GetSystemInfo, GlobalMemoryStatusEx, GetDiskFreeSpaceExA. Behavior: none. Environment: 2 cores, 4 GB RAM, ~59 GB disk."
+    },
+    {
+      "id": "sim2",
+      "kind": "simulator",
+      "file": "sim2_vm_artifacts.exe",
+      "expected": [
+        "VM_REGISTRY_CHECK"
+      ],
+      "expected_result_in_vm": "SANDBOX_SUSPECTED",
+      "notes": "Static: strings VBoxMouse.sys, vmmouse.sys, VirtualBox Guest Additions. Behavior: Procmon access to the 6 paths. Environment: VMware files and keys exist."
+    },
+    {
+      "id": "sim3",
+      "kind": "simulator",
+      "file": "sim3_mac_address.exe",
+      "expected": [
+        "VM_MAC_CHECK"
+      ],
+      "expected_result_in_vm": "SANDBOX_SUSPECTED",
+      "notes": "Static: import GetAdaptersInfo + string 00:0C:29 / 08:00:27. Behavior: none. Environment: MAC starts 00:0C:29."
+    },
+    {
+      "id": "sim4",
+      "kind": "simulator",
+      "file": "sim4_debugger.exe",
+      "expected": [
+        "DEBUGGER_CHECK"
+      ],
+      "expected_result_in_vm": "LOOKS_REAL",
+      "notes": "Static: import IsDebuggerPresent (the C runtime imports it too, so alone it is only low). Behavior: none."
+    },
+    {
+      "id": "sim5",
+      "kind": "simulator",
+      "file": "sim5_timing.exe",
+      "expected": [
+        "LONG_SLEEP"
+      ],
+      "expected_result_in_vm": "LOOKS_REAL",
+      "notes": "Static: import GetTickCount64 (Sleep never counts). Behavior: alive >= 45 s, almost no events (low). Engine raises to medium when both agree."
+    },
+    {
+      "id": "sim6",
+      "kind": "simulator",
+      "file": "sim6_user_activity.exe",
+      "expected": [
+        "USER_ACTIVITY_CHECK"
+      ],
+      "expected_result_in_vm": "SANDBOX_SUSPECTED",
+      "notes": "Static: import GetCursorPos. Behavior: Procmon access to \\Windows\\Recent (low)."
+    },
+    {
+      "id": "pafish",
+      "kind": "third_party",
+      "file": "pafish64.exe",
+      "expected": [
+        "DEBUGGER_CHECK",
+        "HARDWARE_CHECK",
+        "LONG_SLEEP",
+        "USER_ACTIVITY_CHECK",
+        "VM_MAC_CHECK",
+        "VM_REGISTRY_CHECK"
+      ],
+      "checks": [
+        {
+          "check": "IsDebuggerPresent",
+          "indicator": "DEBUGGER_CHECK"
+        },
+        {
+          "check": "BeingDebugged flag in the PEB",
+          "indicator": "DEBUGGER_CHECK"
+        },
+        {
+          "check": "OutputDebugString trick",
+          "indicator": "DEBUGGER_CHECK"
+        },
+        {
+          "check": "CPU timing with RDTSC (VM exit)",
+          "indicator": "not covered"
+        },
+        {
+          "check": "CPUID hypervisor bit / vendor",
+          "indicator": "not covered"
+        },
+        {
+          "check": "Username is sandbox-like",
+          "indicator": "not covered"
+        },
+        {
+          "check": "File path is sandbox-like",
+          "indicator": "not covered"
+        },
+        {
+          "check": "Disk size via DeviceIoControl < 60 GB",
+          "indicator": "HARDWARE_CHECK"
+        },
+        {
+          "check": "Disk size via GetDiskFreeSpaceEx < 60 GB",
+          "indicator": "HARDWARE_CHECK"
+        },
+        {
+          "check": "Number of processors < 2",
+          "indicator": "HARDWARE_CHECK"
+        },
+        {
+          "check": "Physical memory < 1 GB",
+          "indicator": "HARDWARE_CHECK"
+        },
+        {
+          "check": "Sleep patched / accelerated (GetTickCount around Sleep)",
+          "indicator": "LONG_SLEEP"
+        },
+        {
+          "check": "Uptime is short",
+          "indicator": "not covered"
+        },
+        {
+          "check": "Mouse activity (GetCursorPos)",
+          "indicator": "USER_ACTIVITY_CHECK"
+        },
+        {
+          "check": "Hooked functions (ShellExecuteExW, CreateProcessA)",
+          "indicator": "not covered"
+        },
+        {
+          "check": "Sandboxie (SbieDll.dll)",
+          "indicator": "not covered"
+        },
+        {
+          "check": "Wine",
+          "indicator": "not covered"
+        },
+        {
+          "check": "VirtualBox registry keys (ACPI VBOX__, Guest Additions, BIOS version)",
+          "indicator": "VM_REGISTRY_CHECK"
+        },
+        {
+          "check": "VirtualBox driver and system files (VBoxMouse.sys, VBoxGuest.sys ...)",
+          "indicator": "VM_REGISTRY_CHECK"
+        },
+        {
+          "check": "VirtualBox MAC prefix 08:00:27",
+          "indicator": "VM_MAC_CHECK"
+        },
+        {
+          "check": "VirtualBox devices (\\\\.\\VBoxMiniRdrDN ...)",
+          "indicator": "VM_REGISTRY_CHECK"
+        },
+        {
+          "check": "VirtualBox window class / processes",
+          "indicator": "not covered"
+        },
+        {
+          "check": "VMware registry keys",
+          "indicator": "VM_REGISTRY_CHECK"
+        },
+        {
+          "check": "VMware driver files (vmmouse.sys, vmhgfs.sys)",
+          "indicator": "VM_REGISTRY_CHECK"
+        },
+        {
+          "check": "VMware MAC prefixes (00:05:69, 00:0C:29, 00:1C:14, 00:50:56)",
+          "indicator": "VM_MAC_CHECK"
+        },
+        {
+          "check": "VMware devices (\\\\.\\HGFS, \\\\.\\vmci)",
+          "indicator": "VM_REGISTRY_CHECK"
+        },
+        {
+          "check": "QEMU / Bochs registry and CPU brand",
+          "indicator": "VM_REGISTRY_CHECK"
+        },
+        {
+          "check": "Cuckoo hooks",
+          "indicator": "not covered"
+        }
+      ],
+      "notes": "DRAFT answer key from Pafish's documented check list. Before the run, read Pafish's own output in the VM and correct this list (the plan, Role 5 Part 9). Only checks mapped to an indicator count in the denominator. Team supplies pafish64.exe."
+    },
+    {
+      "id": "al-khaser",
+      "kind": "third_party",
+      "optional": true,
+      "file": "al-khaser_x64.exe",
+      "expected": [
+        "DEBUGGER_CHECK",
+        "HARDWARE_CHECK",
+        "LONG_SLEEP",
+        "USER_ACTIVITY_CHECK",
+        "VM_MAC_CHECK",
+        "VM_REGISTRY_CHECK"
+      ],
+      "checks": [],
+      "notes": "Optional (cut list item 2). Fill 'checks' from Al-Khaser's output the same way as Pafish."
+    },
+    {
+      "id": "notepad",
+      "kind": "harmless",
+      "file": "notepad.exe",
+      "guest_path": "C:\\Windows\\System32\\notepad.exe",
+      "expected": []
+    },
+    {
+      "id": "calc",
+      "kind": "harmless",
+      "file": "calc.exe",
+      "guest_path": "C:\\Windows\\System32\\calc.exe",
+      "expected": [],
+      "notes": "Windows 10 calc.exe starts the Calculator app and exits at once."
+    },
+    {
+      "id": "mspaint",
+      "kind": "harmless",
+      "file": "mspaint.exe",
+      "guest_path": "C:\\Windows\\System32\\mspaint.exe",
+      "expected": []
+    },
+    {
+      "id": "wordpad",
+      "kind": "harmless",
+      "file": "write.exe",
+      "guest_path": "C:\\Windows\\System32\\write.exe",
+      "expected": []
+    },
+    {
+      "id": "charmap",
+      "kind": "harmless",
+      "file": "charmap.exe",
+      "guest_path": "C:\\Windows\\System32\\charmap.exe",
+      "expected": []
+    },
+    {
+      "id": "whoami",
+      "kind": "harmless",
+      "file": "whoami.exe",
+      "guest_path": "C:\\Windows\\System32\\whoami.exe",
+      "expected": []
+    },
+    {
+      "id": "hostname",
+      "kind": "harmless",
+      "file": "hostname.exe",
+      "guest_path": "C:\\Windows\\System32\\hostname.exe",
+      "expected": []
+    },
+    {
+      "id": "tasklist",
+      "kind": "harmless",
+      "file": "tasklist.exe",
+      "guest_path": "C:\\Windows\\System32\\tasklist.exe",
+      "expected": []
+    },
+    {
+      "id": "ipconfig",
+      "kind": "harmless",
+      "file": "ipconfig.exe",
+      "guest_path": "C:\\Windows\\System32\\ipconfig.exe",
+      "expected": []
+    },
+    {
+      "id": "systeminfo",
+      "kind": "harmless",
+      "file": "systeminfo.exe",
+      "guest_path": "C:\\Windows\\System32\\systeminfo.exe",
+      "expected": [],
+      "notes": "Reads hardware and network details on purpose: a realistic false-positive test."
+    },
+    {
+      "id": "7zip",
+      "kind": "harmless",
+      "file": "7zFM.exe",
+      "expected": [],
+      "notes": "Team supplies the portable 7-Zip file manager; add its SHA-256 to approval_manifest.json."
+    },
+    {
+      "id": "sumatrapdf",
+      "kind": "harmless",
+      "file": "SumatraPDF.exe",
+      "expected": [],
+      "notes": "Team supplies the portable SumatraPDF (a PDF reader); add its SHA-256 to approval_manifest.json."
+    }
+  ]
+}

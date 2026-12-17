@@ -28,3 +28,7 @@ passwords.txt
 *.pml
 *.pcap
 pw.txt
+
+# Run logs and results stay out of git (team guide, Part 10)
+Host/logs/
+results/

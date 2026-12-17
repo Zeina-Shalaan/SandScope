@@ -1,0 +1,51 @@
+{
+  "sample": {
+    "name": "sim5_timing.exe",
+    "sha256": "",
+    "md5": "",
+    "size_bytes": null
+  },
+  "rules_mode": "ours",
+  "generated_utc": "2026-12-17 11:45 UTC",
+  "score": 15,
+  "label": "Low",
+  "indicators": [
+    {
+      "id": "LONG_SLEEP",
+      "description": "The program stayed alive a long time while doing almost nothing.",
+      "evidence_items": [
+        {
+          "source": "static",
+          "evidence": "Found: gettickcount64 (import from KERNEL32.dll)"
+        },
+        {
+          "source": "behavior",
+          "evidence": "sim5_timing.exe alive 61 s (from 10:05:00.000000), only 3 events after the first 5 s"
+        }
+      ],
+      "technique": "T1497.003",
+      "technique_name": "Virtualization/Sandbox Evasion: Time Based Checks",
+      "confidence": "medium",
+      "points": 15.0,
+      "why": "The program waits for a long time, or measures time, to outlast the sandbox's time limit or to notice that the sandbox skipped its sleep. Medium confidence: one specific signal. It counts at 0.75 of its weight.",
+      "notes": [
+        "Long quiet run confirmed by a GetTickCount64 import (raised to medium)."
+      ]
+    }
+  ],
+  "weights": {
+    "VM_REGISTRY_CHECK": 25,
+    "LONG_SLEEP": 20,
+    "VM_MAC_CHECK": 15,
+    "DEBUGGER_CHECK": 15,
+    "USER_ACTIVITY_CHECK": 15,
+    "HARDWARE_CHECK": 10
+  },
+  "factors": {
+    "low": 0.0,
+    "medium": 0.75,
+    "high": 1.0
+  },
+  "problems": [],
+  "disclaimer": "These are indicators of possible evasion, not proof. A quiet program may be harmless."
+}

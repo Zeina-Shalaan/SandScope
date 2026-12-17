@@ -1,0 +1,10 @@
+[
+  {
+    "id": "USER_ACTIVITY_CHECK",
+    "source": "behavior",
+    "technique": "T1497.002",
+    "description": "The program looked at the Recent files list.",
+    "evidence": "10:07:01.000000 RegOpenKey HKCU\\...\\RecentDocs by notepad.exe (PID 5000) <script>alert(1)</script>",
+    "confidence": "low"
+  }
+]

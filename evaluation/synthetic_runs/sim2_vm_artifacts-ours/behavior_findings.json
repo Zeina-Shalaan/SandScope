@@ -1,0 +1,10 @@
+[
+  {
+    "id": "VM_REGISTRY_CHECK",
+    "source": "behavior",
+    "technique": "T1497.001",
+    "description": "The program looked for VM files or registry keys.",
+    "evidence": "10:02:11.120000 CreateFile C:\\Windows\\System32\\drivers\\vmmouse.sys by sim2_vm_artifacts.exe (PID 4120) (SUCCESS) [+5 more matching events]",
+    "confidence": "medium"
+  }
+]

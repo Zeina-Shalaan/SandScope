@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SandScope report: systeminfo.exe</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 2rem auto; max-width: 1100px; color: #1f2328; line-height: 1.45; }
+  h1 { margin-bottom: .2rem; }
+  .muted { color: #59636e; }
+  .score { display: inline-block; padding: .6rem 1rem; border-radius: 8px; font-size: 1.6rem; font-weight: 600; margin: 1rem 0; }
+  .Low { background: #dafbe1; color: #116329; } .Medium { background: #fff8c5; color: #7d4e00; } .High { background: #ffebe9; color: #a40e26; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0 1.5rem; }
+  th, td { border: 1px solid #d1d9e0; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; }
+  code { font-family: Consolas, monospace; font-size: .85rem; word-break: break-all; }
+  .note { border-left: 4px solid #59636e; padding: .5rem 1rem; background: #f6f8fa; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>SandScope analysis report</h1>
+<p class="muted">Generated 2026-12-17 11:45 UTC · YARA rules: ours</p>
+
+<h2>File</h2>
+<table>
+  <tr><th>Name</th><td>systeminfo.exe</td></tr>
+  <tr><th>SHA-256</th><td><code>not available</code></td></tr>
+  <tr><th>MD5</th><td><code>not available</code></td></tr>
+  
+</table>
+
+<h2>Risk score</h2>
+<div class="score Low">10 / 100 · Low</div>
+<p class="muted">Low 0 to 30, Medium 31 to 60, High 61 to 100. Each indicator adds its weight × a confidence factor
+(low 0.0, medium 0.75, high 1.0); the total is capped at 100.</p>
+
+<h2>Indicators (1)</h2>
+
+<table>
+  <tr><th>Indicator</th><th>Description</th><th>Evidence</th><th>ATT&amp;CK</th><th>Confidence</th><th>Points</th></tr>
+  
+  <tr>
+    <td><strong>HARDWARE_CHECK</strong></td>
+    <td>The program can read CPU, RAM or disk size.</td>
+    <td><div><em>static:</em> <code>Found: globalmemorystatusex + capa rule: get memory capacity</code></div></td>
+    <td>T1497.001<br><span class="muted">Virtualization/Sandbox Evasion: System Checks</span></td>
+    <td>high</td>
+    <td>10.0</td>
+  </tr>
+  <tr>
+    <td colspan="6"><strong>Why was this flagged?</strong> The program reads the CPU count, memory or disk size. Sandboxes are often small, so evasive programs use this to spot them. High confidence: static and behavior analysis agree, or our VM really exposes what it checks. It counts at full weight.
+      <br><span class="muted">Engine note: Our VM could be recognized by this check (environment module shows it exposes this). Raised to high.</span></td>
+  </tr>
+  
+</table>
+
+
+<h2>Weights used</h2>
+<table>
+  <tr><th>Indicator</th><th>Weight</th></tr>
+  <tr><td>VM_REGISTRY_CHECK</td><td>25</td></tr><tr><td>LONG_SLEEP</td><td>20</td></tr><tr><td>VM_MAC_CHECK</td><td>15</td></tr><tr><td>DEBUGGER_CHECK</td><td>15</td></tr><tr><td>USER_ACTIVITY_CHECK</td><td>15</td></tr><tr><td>HARDWARE_CHECK</td><td>10</td></tr>
+</table>
+
+<p class="note">These are indicators of possible evasion, not proof. A quiet program may be harmless.</p>
+</body>
+</html>

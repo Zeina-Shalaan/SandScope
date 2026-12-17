@@ -1,0 +1,10 @@
+[
+  {
+    "id": "LONG_SLEEP",
+    "source": "static",
+    "technique": "T1497.003",
+    "description": "The program reads a timer, which can detect skipped sleeps.",
+    "evidence": "Found: gettickcount64 (import from KERNEL32.dll)",
+    "confidence": "low"
+  }
+]

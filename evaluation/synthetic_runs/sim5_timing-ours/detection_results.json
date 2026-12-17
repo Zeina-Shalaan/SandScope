@@ -1,0 +1,28 @@
+[
+  {
+    "id": "LONG_SLEEP",
+    "source": "static+behavior",
+    "sources": [
+      "static",
+      "behavior"
+    ],
+    "technique": "T1497.003",
+    "technique_name": "Virtualization/Sandbox Evasion: Time Based Checks",
+    "description": "The program stayed alive a long time while doing almost nothing.",
+    "evidence": "[static] Found: gettickcount64 (import from KERNEL32.dll) || [behavior] sim5_timing.exe alive 61 s (from 10:05:00.000000), only 3 events after the first 5 s",
+    "evidence_items": [
+      {
+        "source": "static",
+        "evidence": "Found: gettickcount64 (import from KERNEL32.dll)"
+      },
+      {
+        "source": "behavior",
+        "evidence": "sim5_timing.exe alive 61 s (from 10:05:00.000000), only 3 events after the first 5 s"
+      }
+    ],
+    "confidence": "medium",
+    "notes": [
+      "Long quiet run confirmed by a GetTickCount64 import (raised to medium)."
+    ]
+  }
+]

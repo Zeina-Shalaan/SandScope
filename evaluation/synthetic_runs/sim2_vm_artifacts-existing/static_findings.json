@@ -1,0 +1,10 @@
+[
+  {
+    "id": "VM_REGISTRY_CHECK",
+    "source": "static",
+    "technique": "T1497.001",
+    "description": "The program contains names of VM driver files.",
+    "evidence": "String: VBoxMouse.sys",
+    "confidence": "low"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "LONG_SLEEP",
+    "source": "behavior",
+    "technique": "T1497.003",
+    "description": "The program stayed alive a long time while doing almost nothing.",
+    "evidence": "sim5_timing.exe alive 61 s (from 10:05:00.000000), only 3 events after the first 5 s",
+    "confidence": "low"
+  }
+]

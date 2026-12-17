@@ -1,0 +1,10 @@
+[
+  {
+    "id": "VM_REGISTRY_CHECK",
+    "source": "static",
+    "technique": "T1497.001",
+    "description": "The program contains names of VM driver files and registry keys.",
+    "evidence": "String: VBoxMouse.sys; String: vmmouse.sys; YARA custom: SandScope_VM_Driver_Files",
+    "confidence": "medium"
+  }
+]

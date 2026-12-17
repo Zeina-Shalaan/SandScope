@@ -1,0 +1,47 @@
+{
+  "sample": {
+    "name": "systeminfo.exe",
+    "sha256": "",
+    "md5": "",
+    "size_bytes": null
+  },
+  "rules_mode": "ours",
+  "generated_utc": "2026-12-17 11:45 UTC",
+  "score": 10,
+  "label": "Low",
+  "indicators": [
+    {
+      "id": "HARDWARE_CHECK",
+      "description": "The program can read CPU, RAM or disk size.",
+      "evidence_items": [
+        {
+          "source": "static",
+          "evidence": "Found: globalmemorystatusex + capa rule: get memory capacity"
+        }
+      ],
+      "technique": "T1497.001",
+      "technique_name": "Virtualization/Sandbox Evasion: System Checks",
+      "confidence": "high",
+      "points": 10.0,
+      "why": "The program reads the CPU count, memory or disk size. Sandboxes are often small, so evasive programs use this to spot them. High confidence: static and behavior analysis agree, or our VM really exposes what it checks. It counts at full weight.",
+      "notes": [
+        "Our VM could be recognized by this check (environment module shows it exposes this). Raised to high."
+      ]
+    }
+  ],
+  "weights": {
+    "VM_REGISTRY_CHECK": 25,
+    "LONG_SLEEP": 20,
+    "VM_MAC_CHECK": 15,
+    "DEBUGGER_CHECK": 15,
+    "USER_ACTIVITY_CHECK": 15,
+    "HARDWARE_CHECK": 10
+  },
+  "factors": {
+    "low": 0.0,
+    "medium": 0.75,
+    "high": 1.0
+  },
+  "problems": [],
+  "disclaimer": "These are indicators of possible evasion, not proof. A quiet program may be harmless."
+}

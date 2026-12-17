@@ -1,0 +1,42 @@
+[
+  {
+    "id": "USER_ACTIVITY_CHECK",
+    "source": "behavior",
+    "sources": [
+      "behavior"
+    ],
+    "technique": "T1497.002",
+    "technique_name": "Virtualization/Sandbox Evasion: User Activity Based Checks",
+    "description": "The program looked at the Recent files list.",
+    "evidence": "[behavior] 10:07:01.000000 RegOpenKey HKCU\\...\\RecentDocs by notepad.exe (PID 5000) <script>alert(1)</script>",
+    "evidence_items": [
+      {
+        "source": "behavior",
+        "evidence": "10:07:01.000000 RegOpenKey HKCU\\...\\RecentDocs by notepad.exe (PID 5000) <script>alert(1)</script>"
+      }
+    ],
+    "confidence": "low",
+    "notes": [
+      "Our VM could be recognized by this check (environment module shows it exposes this)."
+    ]
+  },
+  {
+    "id": "DEBUGGER_CHECK",
+    "source": "static",
+    "sources": [
+      "static"
+    ],
+    "technique": "T1622",
+    "technique_name": "Debugger Evasion",
+    "description": "The program imports a debugger check function.",
+    "evidence": "[static] Found: isdebuggerpresent (import from api-ms-win-core-debug-l1-1-0.dll)",
+    "evidence_items": [
+      {
+        "source": "static",
+        "evidence": "Found: isdebuggerpresent (import from api-ms-win-core-debug-l1-1-0.dll)"
+      }
+    ],
+    "confidence": "low",
+    "notes": []
+  }
+]
