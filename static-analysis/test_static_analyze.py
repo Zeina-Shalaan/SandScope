@@ -100,6 +100,18 @@ def test_yara_indicator_from_meta_and_name():
     assert sa.yara_indicator("random_rule", {}) is None
 
 
+def test_capa_ignores_rules_that_fire_on_notepad():
+    # Real Notepad run in the VM: these two capa rules alone made it a Medium DEBUGGER_CHECK.
+    ns = "anti-analysis/anti-debugging/debugger-detection"
+    assert sa.capa_indicator("execute anti-debugging instructions", ns) is None
+    assert sa.capa_indicator("check for time delay via GetTickCount", ns) is None
+    hits = [{"rule": r, "namespace": ns, "indicator": sa.capa_indicator(r, ns)}
+            for r in ("execute anti-debugging instructions", "check for time delay via GetTickCount")]
+    f = by_id(sa.analyze({"isdebuggerpresent": "KERNEL32.dll"}, set(), capa_hits=hits))
+    assert f["DEBUGGER_CHECK"]["confidence"] == "low"
+    assert sa.capa_indicator("check for debugger via API", ns) == "DEBUGGER_CHECK"
+
+
 def test_capa_mapping_and_medium():
     assert sa.capa_indicator("check for debugger via API", "anti-analysis/anti-debugging") == "DEBUGGER_CHECK"
     assert sa.capa_indicator("reference anti-VM strings", "anti-analysis/anti-vm") == "VM_REGISTRY_CHECK"

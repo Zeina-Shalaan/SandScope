@@ -170,8 +170,15 @@ def run_yara(sample, rules_dir, use_custom):
 
 
 # --- capa (optional: needs the capa program) ------------------------------------------------
+# capa rules that fire on normal Windows programs (both matched Notepad in the VM on 17 Dec),
+# so they say nothing about evasion. The imports they come from are still listed as low hints.
+NOISY_CAPA_RULES = {"execute anti-debugging instructions", "check for time delay via gettickcount"}
+
+
 def capa_indicator(rule_name, namespace):
     """Map a capa rule to one of our indicators (a first version: adjust after reading real output)."""
+    if rule_name.lower() in NOISY_CAPA_RULES:
+        return None
     text = f"{namespace} {rule_name}".lower()
     if "anti-debug" in text or "debugger" in text:
         return "DEBUGGER_CHECK"

@@ -1,0 +1,37 @@
+<!--
+  SandScope Sysmon config (Person 2).
+  Logs only the event IDs parse_logs.py reads: 1, 3, 5, 11, 12, 13, 22, from every process.
+  Not SwiftOnSecurity: that config drops most simulator activity (see the plan's Part 7 note).
+  run_inside.bat clears the log before each run and parse_logs.py keeps only the sample's PIDs,
+  so logging everything stays small. Every other event type is off.
+  Install:  Sysmon64.exe -accepteula -i sandscope_sysmon.xml
+  Update:   Sysmon64.exe -c sandscope_sysmon.xml
+-->
+<Sysmon schemaversion="4.50">
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <EventFiltering>
+    <RuleGroup name="SandScope" groupRelation="or">
+      <!-- An empty exclude logs every event of that type. -->
+      <ProcessCreate onmatch="exclude"/>        <!-- 1 -->
+      <NetworkConnect onmatch="exclude"/>       <!-- 3 -->
+      <ProcessTerminate onmatch="exclude"/>     <!-- 5 -->
+      <FileCreate onmatch="exclude"/>           <!-- 11 -->
+      <RegistryEvent onmatch="exclude"/>        <!-- 12, 13, 14 -->
+      <DnsQuery onmatch="exclude"/>             <!-- 22 -->
+
+      <!-- An empty include logs nothing: the rest stays off. -->
+      <FileCreateTime onmatch="include"/>
+      <DriverLoad onmatch="include"/>
+      <ImageLoad onmatch="include"/>
+      <CreateRemoteThread onmatch="include"/>
+      <RawAccessRead onmatch="include"/>
+      <ProcessAccess onmatch="include"/>
+      <FileCreateStreamHash onmatch="include"/>
+      <PipeEvent onmatch="include"/>
+      <WmiEvent onmatch="include"/>
+      <FileDelete onmatch="include"/>
+      <ClipboardChange onmatch="include"/>
+      <ProcessTampering onmatch="include"/>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

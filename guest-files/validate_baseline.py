@@ -160,18 +160,26 @@ sysmon = find_executable(
     ["Sysmon64.exe", "Sysmon.exe"]
 )
 
-if sysmon:
-    report(
-        "Sysmon",
-        "PENDING",
-        "Executable found. Installation and configuration must be coordinated with Person 2."
-    )
+def sysmon_service_running():
+    """Name of the running Sysmon service, or None."""
+    import subprocess
+    for service in ("Sysmon64", "Sysmon"):
+        try:
+            out = subprocess.run(["sc", "query", service], capture_output=True, text=True).stdout
+        except OSError:
+            return None
+        if "RUNNING" in out:
+            return service
+    return None
+
+
+running = sysmon_service_running()
+if running:
+    report("Sysmon", "PASS", f"Service {running} is running.")
+elif sysmon:
+    report("Sysmon", "PENDING", f"{sysmon} found but the service is not running. Install it with the SandScope config.")
 else:
-    report(
-        "Sysmon",
-        "PENDING",
-        "Not yet verified. Coordinate installation and configuration with Person 2."
-    )
+    report("Sysmon", "PENDING", "Not installed. Coordinate installation and configuration with Person 2.")
 
 # 9. VMware snapshot and network checks
 report(

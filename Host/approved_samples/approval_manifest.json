@@ -1,3 +1,11 @@
 {
-  "harmless_simulator.py": "51FD2671F90A92B02E864488CEF4FD15DB034CD43F6D427AA3F71ECFE8EA5B2E"
+  "harmless_simulator.py": "51FD2671F90A92B02E864488CEF4FD15DB034CD43F6D427AA3F71ECFE8EA5B2E",
+  "sim1_hardware.exe": "5b0914281f5c501942bc3239a854e70c1ed3b875cbc2d15850f5cc0e9e3332ed",
+  "sim2_vm_artifacts.exe": "b59e7b30c781ea51c8bd5089aa60b2ce2e8c10303c844be86a9c23a0b8fb1bf4",
+  "sim3_mac_address.exe": "289ceddc534b045dc36c0e390ed96d768e362abc343a54c14f768ea8bf68baea",
+  "sim4_debugger.exe": "33c5e0ba31a986fdfb3f3e7640047d82699b9768c18b0dddedf5b6edfc26d5f6",
+  "sim5_timing.exe": "876ddf93cf4dff9ebc10df121b96d2eee084bd24038e4415d42f6ca74101e05d",
+  "sim6_user_activity.exe": "aea72ff67c7062c0c069694bff83f3fc400c2de13d47970259b6539f439cfa29",
+  "7zFM.exe": "a12710799d5cb9b3076b86dd0f92d4a503b7062bc3efac62b7f4cb8a74e05931",
+  "SumatraPDF.exe": "719f689b34f47be8ca105ce8484948474dafde0e106bab599e4a89326070c3d0"
 }

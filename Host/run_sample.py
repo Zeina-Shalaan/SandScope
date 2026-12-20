@@ -87,12 +87,16 @@ def run_vmrun(*args, guest=False, password=None, timeout=120,
 
     command += list(args)
 
-    result = subprocess.run(
-        command,
-        capture_output=True,
-        text=True,
-        timeout=timeout
-    )
+    try:
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            timeout=timeout
+        )
+    except subprocess.TimeoutExpired:
+        # Re-raised without the command line, which holds the guest password.
+        raise RuntimeError(f"vmrun {args[0]} did not finish within {timeout} s.") from None
 
     output = (result.stdout + result.stderr).strip()
 
@@ -265,6 +269,21 @@ def wait_for_guest(password, seconds=300):
             time.sleep(10)
 
 
+def wait_for_runner(password, host_copy, seconds=1800):
+    """Poll the guest until run_inside.bat has written its last line ("Exit code: ...")."""
+    deadline = time.time() + seconds
+    while time.time() < deadline:
+        time.sleep(15)
+        try:
+            run_vmrun("copyFileFromGuestToHost", str(VMX), GUEST_OUT + "\\execution_metadata.txt",
+                      str(host_copy), guest=True, password=password)
+            if "Exit code:" in Path(host_copy).read_text(encoding="utf-8", errors="replace"):
+                return
+        except Exception:
+            pass  # not written yet
+    raise RuntimeError(f"run_inside.bat did not finish within {seconds} s.")
+
+
 def restore_clean():
     """Power off (if running) and go back to the clean snapshot."""
     try:
@@ -302,8 +321,11 @@ def run_sample(password, out_dir, sample_path=None, guest_exe=None, no_custom_ru
             raise RuntimeError("Baseline validation FAILED, refusing to run the sample.")
 
         if sample_path:
-            run_vmrun("createDirectoryInGuest", str(VMX), GUEST_JOB, guest=True,
-                      password=password, allow_guest_exit_codes=(255, -1))
+            try:
+                run_vmrun("createDirectoryInGuest", str(VMX), GUEST_JOB, guest=True, password=password)
+            except RuntimeError as error:
+                if "already exists" not in str(error):  # the snapshot already has C:\SandScope\job
+                    raise
             guest_sample = GUEST_JOB + "\\" + sample_path.name
             run_vmrun("copyFileFromHostToGuest", str(VMX), str(sample_path), guest_sample,
                       guest=True, password=password)
@@ -313,15 +335,18 @@ def run_sample(password, out_dir, sample_path=None, guest_exe=None, no_custom_ru
         args = [r"C:\Windows\System32\cmd.exe", "/c", GUEST_RUNNER, guest_sample, GUEST_OUT]
         if no_custom_rules:
             args.append("--no-custom-rules")
-        print(f"Running {guest_sample} in the VM (up to about 2 minutes)...")
-        # Any exit code is accepted here: it is the sample's own exit code.
-        run_vmrun("runProgramInGuest", str(VMX), *args, guest=True, password=password,
-                  timeout=600, allow_guest_exit_codes=tuple(range(-1, 256)) + (259,))
+        print(f"Running {guest_sample} in the VM (about 3 to 5 minutes)...")
+        # -interactive: Procmon hangs on the hidden desktop vmrun uses otherwise.
+        # -noWait: on Workstation 26H1 vmrun never returned even after the script ended (both tested 17 Dec),
+        # so we start it and wait for the "Exit code:" line run_inside.bat writes as its last step.
+        run_vmrun("runProgramInGuest", str(VMX), "-noWait", "-interactive", *args, guest=True,
+                  password=password, allow_guest_exit_codes=tuple(range(-1, 256)) + (259,))
+        wait_for_runner(password, out_dir / "execution_metadata.txt")
 
         for name in OUTPUT_FILES:
             try:
                 run_vmrun("copyFileFromGuestToHost", str(VMX), GUEST_OUT + "\\" + name,
-                          str(out_dir / name), guest=True, password=password, timeout=300)
+                          str(out_dir / name), guest=True, password=password, timeout=900)
             except Exception as error:
                 print(f"[WARN] {name} not copied back: {error}")
     finally:

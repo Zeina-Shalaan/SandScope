@@ -19,6 +19,7 @@ evaluate.py looks for exactly these folder names.
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -101,7 +102,8 @@ def main(argv=None):
         info["sha256"] = sha256(sample)
 
     run_sample.verify_host()
-    password = getpass(f"VM password for {run_sample.GUEST_USER}: ")
+    # run_all.py asks once and passes it on, so a batch of runs needs no typing.
+    password = os.environ.get("SANDSCOPE_VM_PASSWORD") or getpass(f"VM password for {run_sample.GUEST_USER}: ")
     print("\n=== Steps 1 and 2: static analysis + run in the VM (Persons 1, 2, 3) ===")
     run_sample.run_sample(password, out, sample_path=args.sample, guest_exe=args.guest_exe,
                           no_custom_rules=args.no_custom_rules)
